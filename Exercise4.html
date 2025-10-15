@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exercise 4 - Number Guessing Game</title>
+    <script src="randominteger.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .game-container { max-width: 600px; margin: 0 auto; }
+        input[type="number"] { padding: 8px; margin: 10px 0; width: 100px; }
+        button { padding: 8px 16px; margin: 5px; cursor: pointer; }
+        .message { margin: 10px 0; padding: 10px; border-radius: 5px; }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+        .info { background-color: #d1ecf1; color: #0c5460; }
+        .previous-guesses { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>Number Guessing Game</h1>
+        <div id="gameInfo">
+            <p>I'm thinking of a number between 1 and 100.</p>
+            <p>You have <span id="turnsLeft">10</span> turns to guess it!</p>
+        </div>
+        <div>
+            <input type="number" id="guessInput" min="1" max="100" placeholder="Enter your guess">
+            <button onclick="checkGuess()">Submit Guess</button>
+        </div>
+        <div id="message" class="message"></div>
+        <div class="previous-guesses">
+            <h3>Previous Guesses:</h3>
+            <div id="previousGuesses"></div>
+        </div>
+        <div id="gameOver" style="display: none;">
+            <button onclick="resetGame()">Play Again</button>
+        </div>
+    </div>
+    <script>
+        let targetNumber;
+        let turnsLeft;
+        let previousGuesses = [];
+        let gameActive = true;
+        function initGame() {
+            targetNumber = randomInt();
+            turnsLeft = 10;
+            previousGuesses = [];
+            gameActive = true;
+            document.getElementById('turnsLeft').textContent = turnsLeft;
+            document.getElementById('message').textContent = '';
+            document.getElementById('message').className = 'message';
+            document.getElementById('previousGuesses').innerHTML = '';
+            document.getElementById('gameOver').style.display = 'none';
+            document.getElementById('guessInput').value = '';
+            document.getElementById('guessInput').focus();
+        }
+        function checkGuess() {
+            if (!gameActive) return;
+            const guessInput = document.getElementById('guessInput');
+            const guess = parseInt(guessInput.value);
+            const messageDiv = document.getElementById('message');
+            const previousGuessesDiv = document.getElementById('previousGuesses');
+            if (isNaN(guess) || guess < 1 || guess > 100) {
+                messageDiv.textContent = 'Please enter a valid number between 1 and 100!';
+                messageDiv.className = 'message error';
+                return;
+            }
+            if (previousGuesses.includes(guess)) {
+                messageDiv.textContent = 'You already guessed ' + guess + '! Try a different number.';
+                messageDiv.className = 'message error';
+                return;
+            }
+            previousGuesses.push(guess);
+            previousGuessesDiv.innerHTML += guess + ' ';
+            if (guess === targetNumber) {
+                messageDiv.textContent = '🎉 Congratulations! You guessed the number ' + targetNumber + ' correctly!';
+                messageDiv.className = 'message success';
+                endGame(true);
+            } else {
+                turnsLeft--;
+                document.getElementById('turnsLeft').textContent = turnsLeft;
+                if (turnsLeft === 0) {
+                    messageDiv.textContent = '💀 Game Over! The number was ' + targetNumber + '. Better luck next time!';
+                    messageDiv.className = 'message error';
+                    endGame(false);
+                } else {
+                    const hint = guess < targetNumber ? 'too low' : 'too high';
+                    messageDiv.textContent = 'Wrong! Your guess is ' + hint + '. You have ' + turnsLeft + ' turns left.';
+                    messageDiv.className = 'message info';
+                }
+            }
+            guessInput.value = '';
+        }
+        function endGame(won) {
+            gameActive = false;
+            document.getElementById('gameOver').style.display = 'block';
+        }
+        function resetGame() {
+            initGame();
+        }
+        document.getElementById('guessInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                checkGuess();
+            }
+        });
+        window.onload = initGame;
+    </script>
+</body>
+</html>

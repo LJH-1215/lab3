@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exercise 2 - Navigator Object</title>
+</head>
+<body>
+    <h1>Navigator Object Properties</h1>
+    <div id="navigatorInfo"></div>
+    <script>
+        function displayNavigatorInfo() {
+            let info = "<h3>Browser Information:</h3>";
+            info += "<p><strong>App Name:</strong> " + navigator.appName + "</p>";
+            info += "<p><strong>App Version:</strong> " + navigator.appVersion + "</p>";
+            info += "<p><strong>Platform:</strong> " + navigator.platform + "</p>";
+            info += "<p><strong>User Agent:</strong> " + navigator.userAgent + "</p>";
+            info += "<p><strong>Language:</strong> " + navigator.language + "</p>";
+            info += "<p><strong>Cookies Enabled:</strong> " + navigator.cookieEnabled + "</p>";
+            info += "<p><strong>Online:</strong> " + navigator.onLine + "</p>";
+            document.getElementById('navigatorInfo').innerHTML = info;
+        }
+        displayNavigatorInfo();
+        function showLocation() {
+            if (navigator.geolocation) {
+                alert("Geolocation is supported by this browser.");
+            } else {
+                alert("Geolocation is NOT supported by this browser.");
+            }
+        }
+    </script> 
+    <button onclick="showLocation()">Check Geolocation Support</button>
+</body>
+</html>

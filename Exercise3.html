@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exercise 3 - External JavaScript</title>
+    <script src="randominteger.js"></script>
+</head>
+<body>
+    <h1>Random Number Generator</h1>
+    <div id="randomResult"></div>
+    <script>
+        function generateRandomNumber() {
+            const randomNum = randomInt();
+            document.getElementById('randomResult').innerHTML = 
+                "<p>Random number between 1-100: <strong>" + randomNum + "</strong></p>";
+        }      
+        function generateRandomInRange() {
+            const min = 50;
+            const max = 150;
+            const randomNum = randomIntInRange(min, max);
+            document.getElementById('randomResult').innerHTML = 
+                "<p>Random number between " + min + "-" + max + ": <strong>" + randomNum + "</strong></p>";
+        }
+    </script> 
+    <button onclick="generateRandomNumber()">Generate Random (1-100)</button>
+    <button onclick="generateRandomInRange()">Generate Random (50-150)</button>
+</body>
+</html>
